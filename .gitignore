@@ -1,0 +1,11 @@
+# Archivos de sistema que el directorio de Anthropic rechaza dentro de un plugin
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Zips generados para distribuir por la landing (se suben como release, no al repo)
+*.zip
+
+# Material interno de Ambolt (plantillas, guías y fuentes de trabajo)
+_interno/

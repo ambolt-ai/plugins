@@ -1,0 +1,9 @@
+{
+  "name": "ambolt",
+  "description": "Plugins y skills para Claude creados por Ambolt Studio.",
+  "owner": {
+    "name": "Ambolt Studio",
+    "url": "https://ambolt.studio"
+  },
+  "plugins": []
+}
