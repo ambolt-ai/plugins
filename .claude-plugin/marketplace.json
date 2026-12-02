@@ -5,5 +5,10 @@
     "name": "Ambolt Studio",
     "url": "https://ambolt.studio"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "2026-wrapped",
+      "source": "./plugins/2026-wrapped"
+    }
+  ]
 }

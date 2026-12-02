@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""
+build.py: arma el HTML final del Wrapped.
+
+Uso:
+    python3 build.py <data.json> <salida.html>
+
+Lee assets/template.html (al lado de esta carpeta), valida el JSON de insights
+y lo inyecta en el template junto con las fuentes y las imágenes de assets/. Imprime advertencias si algún texto es demasiado
+largo para el diseño, pero igual genera el archivo (el template achica la letra).
+"""
+import base64
+import json
+import sys
+from pathlib import Path
+
+# Marcadores del template y el archivo de assets/ que va en cada uno
+ASSETS = {
+    "__FONT_B64__": "fonts/bricolage-grotesque.woff2",
+    "__FONT2_B64__": "fonts/instrument-serif-italic.woff2",
+    "__GH_ICON_B64__": "img/github.png",
+    "__SPARK_B64__": "img/spark.png",
+}
+
+# Campos esperados por slide y el largo máximo recomendado de cada uno (en caracteres)
+SPEC = {
+    "pregunta_estupida": {"value": 90, "detail": 170},
+    "titulo_random": {"value": 60, "detail": 170},
+    "pedido_ambicioso": {"value": 90, "detail": 170},
+    "frase_del_ano": {"value": 60, "detail": 170},
+    "obsesion_72h": {"value": 50, "range": 20, "detail": 170},
+    "no_perdonas": {"value": 60, "detail": 170},
+    "amabilidad": {"value": 50, "detail": 170},
+    "trabajo": {"value": 50, "detail": 170},
+    "premio": {"value": 45, "detail": 170},
+    "red_flag": {"value": 60, "detail": 170},
+    "eras": {"value": 70, "detail": 170},
+    "edad_mental": {"value": 20, "detail": 170},
+    "cuadro": {"value": 40, "detail": 170},
+    "algo_de_vos": {"value": 60, "detail": 170},
+    "descripcion": {"value": 40, "detail": 200, "superpower": 60, "kryptonite": 60},
+}
+# Campos numéricos obligatorios
+NUMERIC = {
+    "amabilidad": [("level", 1, 5)],
+    "trabajo": [("work", 0, 100)],
+    "edad_mental": [("age", 8, 99)],
+    "cuadro": [("order", 0, 2), ("trust", 0, 2)],
+}
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit("Uso: python3 build.py <data.json> <salida.html>")
+    data_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
+    template = Path(__file__).resolve().parent.parent / "assets" / "template.html"
+
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    slides = data.get("slides") or {}
+    warnings, errors = [], []
+
+    if data.get("lang") not in ("es", "es-tu", "en"):
+        warnings.append("lang debería ser 'es', 'es-tu' o 'en'; se usa 'es'.")
+
+    for key, limits in SPEC.items():
+        s = slides.get(key)
+        if s is None:
+            warnings.append(f"falta '{key}': esa slide se saltea.")
+            continue
+        for field, max_len in limits.items():
+            val = s.get(field)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"{key}.{field} está vacío.")
+            elif len(val) > max_len:
+                warnings.append(f"{key}.{field} tiene {len(val)} caracteres (recomendado ≤ {max_len}).")
+
+    for key, fields in NUMERIC.items():
+        s = slides.get(key)
+        if s is None:
+            continue
+        for field, lo, hi in fields:
+            v = s.get(field)
+            if not isinstance(v, (int, float)) or not lo <= v <= hi:
+                errors.append(f"{key}.{field} tiene que ser un número entre {lo} y {hi}.")
+
+    er = slides.get("eras")
+    if er is not None and (not isinstance(er.get("eras"), list) or not 3 <= len(er["eras"]) <= 4):
+        errors.append("eras.eras tiene que tener 3 o 4 eras {label, months}.")
+
+    em = slides.get("edad_mental")
+    if em is not None and (not isinstance(em.get("proofs"), list) or len(em["proofs"]) != 3):
+        errors.append("edad_mental.proofs tiene que tener exactamente 3 pruebas.")
+
+    sp = slides.get("starter_pack")
+    if sp is None:
+        warnings.append("falta 'starter_pack': el cierre sale sin starter pack.")
+    elif not isinstance(sp.get("items"), list) or len(sp["items"]) != 4:
+        errors.append("starter_pack.items tiene que tener exactamente 4 elementos.")
+
+    am = slides.get("amabilidad")
+    if am is not None:
+        if not isinstance(am.get("rudest"), str) or not am["rudest"].strip():
+            warnings.append("amabilidad.rudest está vacío: el slide sale sin la frase de fondo.")
+        for f in ("rude_quotes", "nice_quotes"):
+            q = am.get(f)
+            if q is not None and (not isinstance(q, list) or len(q) > 2):
+                errors.append(f"amabilidad.{f} tiene que ser una lista de 1 o 2 citas.")
+            for item in (q or []):
+                if isinstance(item, str) and len(item) > 60:
+                    warnings.append(f"amabilidad.{f}: una cita tiene {len(item)} caracteres (recomendado ≤ 60).")
+
+    for w in warnings:
+        print("AVISO:", w)
+    if errors:
+        for e in errors:
+            print("ERROR:", e)
+        sys.exit(1)
+
+    # Inyección segura: evita que un "</script>" dentro de los textos rompa el HTML
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html = template.read_text(encoding="utf-8")
+    if "__WRAPPED_DATA__" not in html:
+        sys.exit("ERROR: el template no tiene el marcador __WRAPPED_DATA__.")
+    html = html.replace("__WRAPPED_DATA__", payload, 1)
+
+    # Fuentes e imágenes: se incrustan en base64 para que el HTML sea un solo archivo autónomo
+    assets = template.parent
+    for marker, rel in ASSETS.items():
+        f = assets / rel
+        if not f.exists():
+            sys.exit(f"ERROR: falta el archivo {rel} en assets/.")
+        html = html.replace(marker, base64.b64encode(f.read_bytes()).decode())
+    out_path.write_text(html, encoding="utf-8")
+    print(f"OK: {out_path} ({out_path.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

@@ -26,7 +26,7 @@ claude plugin install <nombre-del-plugin>@ambolt
 
 | Plugin | Para qué sirve |
 | :- | :- |
-| _Próximamente_ | |
+| [Wrapped](plugins/2026-wrapped) | Tu año con Claude, estilo Spotify Wrapped: 15 insights sobre vos en una presentación animada que se comparte slide por slide. |
 
 ## Contacto
 
