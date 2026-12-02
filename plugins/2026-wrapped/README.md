@@ -23,11 +23,13 @@ No hace falta darle nada más. Claude junta la información, arma la presentaci�
 - Corrélo en un chat que esté fuera de cualquier proyecto. Adentro de un proyecto, Claude solo ve los chats de ese proyecto.
 - Está en español (con voseo o tuteo, según cómo escribas) y en inglés.
 
-## Qué datos usa
+## Privacidad
 
-El plugin usa las herramientas de Claude para buscar en tu propio historial de chats. Todo el análisis lo hace Claude dentro de tu conversación: el plugin no envía datos a ningún servicio externo ni guarda información. La presentación queda como un artifact privado tuyo hasta que decidas compartirlo.
+Wrapped funciona entero dentro de Claude. Cuando se lo pedís, Claude repasa tus conversaciones anteriores con su búsqueda de chats (la opción **Search and reference chats** de Settings) y arma la presentación en esa misma conversación.
 
-Las instrucciones le piden a Claude que deje afuera de las slides los temas sensibles (salud, plata, familia, nombres de clientes o de otras personas), porque cada slide puede terminar compartida como imagen. Igual conviene que revises cada imagen antes de publicarla.
+El plugin son instrucciones y una plantilla. No incluye servidores, conectores ni llamadas a otros servicios, así que lo que Claude lee no le llega a Ambolt ni a nadie más, y tampoco queda guardado para otros chats. La presentación es un artifact privado de tu cuenta y solo la ve otra persona si decidís compartirla.
+
+Como cada slide se puede compartir como imagen, Claude deja afuera los temas personales y los nombres de otras personas. Igual conviene mirar cada imagen antes de publicarla.
 
 ## Instalación
 

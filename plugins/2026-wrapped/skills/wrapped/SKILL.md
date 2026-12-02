@@ -245,7 +245,7 @@ La portada y el cierre se arman solos con estos datos. El cierre es una grilla d
 ```
 
 - `year`: el año en curso.
-- `name`: el nombre de pila del usuario, solo si ya lo conocés por su perfil o su memoria. Si no, `null`.
+- `name`: el nombre de pila del usuario, solo si ya lo sabés por el contexto de esta conversación. No lo busques. Si no lo sabés, `null`.
 
 ## Paso 5 · Armar y entregar
 
