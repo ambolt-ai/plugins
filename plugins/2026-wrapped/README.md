@@ -27,7 +27,7 @@ No hace falta darle nada más. Claude junta la información, arma la presentaci�
 
 Wrapped funciona entero dentro de Claude. Cuando se lo pedís, Claude repasa tus conversaciones anteriores con su búsqueda de chats (la opción **Search and reference chats** de Settings) y arma la presentación en esa misma conversación.
 
-El plugin son instrucciones y una plantilla. No incluye servidores, conectores ni llamadas a otros servicios, así que lo que Claude lee no le llega a Ambolt ni a nadie más, y tampoco queda guardado para otros chats. La presentación es un artifact privado de tu cuenta y solo la ve otra persona si decidís compartirla.
+El plugin son instrucciones y una plantilla. No incluye servidores ni conectores, así que lo que Claude lee no le llega a Ambolt ni a nadie más, y tampoco queda guardado para otros chats. Lo único que baja de internet son las dos tipografías libres del diseño, desde npm, sin mandar nada tuyo. La presentación es un artifact privado de tu cuenta y solo la ve otra persona si decidís compartirla.
 
 Como cada slide se puede compartir como imagen, Claude deja afuera los temas personales y los nombres de otras personas. Igual conviene mirar cada imagen antes de publicarla.
 

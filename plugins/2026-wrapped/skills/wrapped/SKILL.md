@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Claude Wrapped
@@ -15,8 +15,7 @@ Esta skill lee una muestra grande del historial de chats del usuario, saca 15 in
 
 Archivos de esta carpeta:
 - `assets/template.html`: el reproductor (animaciones, export a JPG, share nativo). No lo edites.
-- `assets/fonts/` y `assets/img/`: tipografías e imágenes que `build.py` incrusta en el HTML final.
-- `scripts/build.py`: valida tu JSON y lo inyecta en el template.
+- `scripts/build.py`: valida tu JSON, lo inyecta en el template e incrusta las tipografías del diseño.
 
 ---
 
@@ -249,11 +248,18 @@ La portada y el cierre se arman solos con estos datos. El cierre es una grilla d
 
 ## Paso 5 · Armar y entregar
 
-1. Corré `python3 <carpeta de esta skill>/scripts/build.py data.json claude-wrapped-<year>.html`.
+1. Bajá las dos tipografías del diseño, Bricolage Grotesque e Instrument Serif. Son fuentes libres (licencia OFL) publicadas en npm por Fontsource. `npm pack` solo descarga el paquete comprimido, sin instalarlo ni correr nada:
+   ```bash
+   mkdir -p /tmp/wrapped-fonts && cd /tmp/wrapped-fonts
+   npm pack @fontsource-variable/bricolage-grotesque@5.3.0 @fontsource/instrument-serif@5.3.0
+   for f in *.tgz; do tar -xzf "$f"; done
+   ```
+   Si no hay red o `npm` falla, seguí igual: el Wrapped sale con las fuentes del sistema y todo lo demás funciona.
+2. Corré `python3 <carpeta de esta skill>/scripts/build.py data.json claude-wrapped-<year>.html /tmp/wrapped-fonts` (sin el último argumento si no pudiste bajar las fuentes).
    - Si imprime `ERROR`, corregí el JSON y volvé a correrlo.
-   - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo.
-2. Entregá el HTML, en este orden de preferencia:
+   - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo. El aviso de fuente del sistema no requiere nada.
+3. Entregá el HTML, en este orden de preferencia:
    - si tenés una herramienta para publicar artifacts desde un archivo, publicalo con el título `Claude Wrapped <year>`. Si además existe una herramienta para declarar capacidades del artifact, declarale `{ "downloads": true }` después de publicar: es lo que permite guardar o compartir los JPG desde adentro del artifact (en la app de iOS abre la hoja de compartir nativa);
    - si no, creá un artifact HTML con el contenido completo del archivo;
    - si tampoco podés, mandá el archivo con la herramienta para compartir archivos.
-3. Cerrá con una o dos oraciones en su idioma: que lo abra en pantalla completa (mejor en el celular), que toque para avanzar y que cada slide tiene un botón para compartirla como imagen. No resumas los insights en el chat: la gracia es descubrirlos en la presentación.
+4. Cerrá con una o dos oraciones en su idioma: que lo abra en pantalla completa (mejor en el celular), que toque para avanzar y que cada slide tiene un botón para compartirla como imagen. No resumas los insights en el chat: la gracia es descubrirlos en la presentación.

@@ -1,25 +1,25 @@
-#!/usr/bin/env python3
 """
 build.py: arma el HTML final del Wrapped.
 
 Uso:
-    python3 build.py <data.json> <salida.html>
+    python3 build.py <data.json> <salida.html> [carpeta_de_fuentes]
 
-Lee assets/template.html (al lado de esta carpeta), valida el JSON de insights
-y lo inyecta en el template junto con las fuentes y las imágenes de assets/. Imprime advertencias si algún texto es demasiado
-largo para el diseño, pero igual genera el archivo (el template achica la letra).
+Lee assets/template.html (al lado de esta carpeta), valida el JSON de insights y lo
+inyecta en el template. Si se pasa una carpeta de fuentes, busca adentro las dos
+tipografías del diseño y las incrusta; si no las encuentra, el HTML usa las fuentes
+del sistema. Imprime advertencias si algún texto es demasiado largo para el diseño,
+pero igual genera el archivo (el template achica la letra).
 """
 import base64
 import json
 import sys
 from pathlib import Path
 
-# Marcadores del template y el archivo de assets/ que va en cada uno
-ASSETS = {
-    "__FONT_B64__": "fonts/bricolage-grotesque.woff2",
-    "__FONT2_B64__": "fonts/instrument-serif-italic.woff2",
-    "__GH_ICON_B64__": "img/github.png",
-    "__SPARK_B64__": "img/spark.png",
+# Marcadores de tipografía del template y el nombre del archivo que va en cada uno
+# (son los nombres que traen los paquetes de npm de Fontsource)
+FONTS = {
+    "__FONT_B64__": "bricolage-grotesque-latin-opsz-normal.woff2",
+    "__FONT2_B64__": "instrument-serif-latin-400-italic.woff2",
 }
 
 # Campos esperados por slide y el largo máximo recomendado de cada uno (en caracteres)
@@ -50,9 +50,10 @@ NUMERIC = {
 
 
 def main():
-    if len(sys.argv) != 3:
-        sys.exit("Uso: python3 build.py <data.json> <salida.html>")
+    if len(sys.argv) not in (3, 4):
+        sys.exit("Uso: python3 build.py <data.json> <salida.html> [carpeta_de_fuentes]")
     data_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
+    fonts_dir = Path(sys.argv[3]) if len(sys.argv) == 4 else None
     template = Path(__file__).resolve().parent.parent / "assets" / "template.html"
 
     data = json.loads(data_path.read_text(encoding="utf-8"))
@@ -123,13 +124,15 @@ def main():
         sys.exit("ERROR: el template no tiene el marcador __WRAPPED_DATA__.")
     html = html.replace("__WRAPPED_DATA__", payload, 1)
 
-    # Fuentes e imágenes: se incrustan en base64 para que el HTML sea un solo archivo autónomo
-    assets = template.parent
-    for marker, rel in ASSETS.items():
-        f = assets / rel
-        if not f.exists():
-            sys.exit(f"ERROR: falta el archivo {rel} en assets/.")
-        html = html.replace(marker, base64.b64encode(f.read_bytes()).decode())
+    # Tipografías: se incrustan en base64 para que el HTML sea un solo archivo autónomo.
+    # Si falta alguna, se saca su @font-face y el diseño cae en las fuentes del sistema.
+    for marker, name in FONTS.items():
+        found = sorted(fonts_dir.rglob(name)) if fonts_dir and fonts_dir.is_dir() else []
+        if found:
+            html = html.replace(marker, base64.b64encode(found[0].read_bytes()).decode())
+        else:
+            html = "\n".join(l for l in html.split("\n") if marker not in l)
+            print(f"AVISO: no encontré {name}; el Wrapped usa la fuente del sistema en su lugar.")
     out_path.write_text(html, encoding="utf-8")
     print(f"OK: {out_path} ({out_path.stat().st_size // 1024} KB)")
 
