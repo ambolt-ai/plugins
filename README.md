@@ -26,7 +26,7 @@ claude plugin install <nombre-del-plugin>@ambolt
 
 | Plugin | Para qué sirve |
 | :- | :- |
-| [Wrapped](plugins/2026-wrapped) | Cada diciembre, Spotify te muestra lo que escuchaste en el año. Nos preguntamos cómo sería ese resumen con Claude: tu pregunta más absurda, tu frase del año, tu red flag. Pedile tu Wrapped y descubrilo. |
+| [AI Wrapped 2026](plugins/2026-wrapped) | Cada diciembre, Spotify te muestra lo que escuchaste en el año. Nos preguntamos cómo sería ese resumen con Claude: tu pregunta más absurda, tu frase del año, tu red flag. Pedile tu Wrapped y descubrilo. |
 
 ## Contacto
 

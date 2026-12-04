@@ -1,4 +1,4 @@
-# Wrapped
+# AI Wrapped 2026
 
 Plugin para Claude creado por [Ambolt Studio](https://ambolt.studio).
 
@@ -59,7 +59,7 @@ Como cada slide se puede compartir como imagen, Claude deja afuera los temas per
 
 ## Instalación
 
-En claude.ai o en la app de escritorio, agregá el marketplace `ambolt-ai/plugins` desde **Customize > Plugins > Add > Add marketplace** y activá **Wrapped**. Las instrucciones completas están en el [repositorio de plugins de Ambolt](https://github.com/ambolt-ai/plugins).
+En claude.ai o en la app de escritorio, agregá el marketplace `ambolt-ai/plugins` desde **Customize > Plugins > Add > Add marketplace** y activá **AI Wrapped 2026**. Las instrucciones completas están en el [repositorio de plugins de Ambolt](https://github.com/ambolt-ai/plugins).
 
 En Claude Code:
 
