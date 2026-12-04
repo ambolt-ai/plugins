@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Claude Wrapped

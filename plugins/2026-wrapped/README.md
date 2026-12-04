@@ -4,7 +4,33 @@ Plugin para Claude creado por [Ambolt Studio](https://ambolt.studio).
 
 ## Qué hace
 
-Arma tu año con Claude al estilo Spotify Wrapped. Claude lee una muestra de tus chats de los últimos 12 meses y saca 15 insights sobre vos: la pregunta más absurda que le hiciste, tu frase del año, tu red flag, tu edad mental según tus chats, dónde caés en el cuadro de cómo pedís las cosas, y más. El resultado es una presentación vertical animada, con un botón en cada slide para compartirla como imagen.
+Cuando le pedís tu Wrapped, Claude:
+
+1. Repasa una muestra amplia de tus chats de los últimos 12 meses con su búsqueda de chats.
+2. Busca patrones en cómo lo usaste: de qué hablás, cómo pedís las cosas, qué corregís y en qué te obsesionaste.
+3. Escribe 15 insights sobre vos, en tono de roast respetuoso.
+4. Arma una presentación vertical animada, pensada para el celular, con una slide por insight. Cada slide muestra primero la pregunta y después la respuesta, y tiene un botón para guardarla o compartirla como imagen.
+5. Te la entrega como un artifact privado de tu cuenta.
+
+Los 15 insights, en orden:
+
+1. La pregunta más estúpida que le hiciste a Claude
+2. El título de chat más raro de tu historial
+3. Lo más grande que le pediste en un solo mensaje
+4. Tu frase del año
+5. Tu obsesión más intensa y más corta
+6. Lo que no le perdonás a Claude
+7. Qué tan amable fuiste con Claude
+8. Cuánto fue trabajo y cuánto fue "trabajo"
+9. El premio que te ganaste este año
+10. Tu red flag del año
+11. Tus grandes momentos del año
+12. Tu edad mental según tus chats
+13. Dónde caés en el cuadro de cómo pedís las cosas
+14. Algo de vos que quizás no sabías
+15. Cómo te describiría Claude, con tu superpoder y tu kriptonita
+
+Cierra con una slide que resume tu año y tu starter pack.
 
 ## Cómo usarlo
 

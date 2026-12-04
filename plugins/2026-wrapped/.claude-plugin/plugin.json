@@ -1,8 +1,8 @@
 {
   "name": "2026-wrapped",
   "displayName": "Wrapped",
-  "version": "1.0.3",
-  "description": "Tu año con Claude, estilo Spotify Wrapped: 15 insights graciosos sobre cómo usaste Claude, en una presentación vertical animada donde cada slide se comparte como imagen.",
+  "version": "1.0.4",
+  "description": "Cada diciembre, Spotify te muestra lo que escuchaste en el año. Nos preguntamos cómo sería ese resumen con Claude: tu pregunta más absurda, tu frase del año, tu red flag. Pedile tu Wrapped y descubrilo.",
   "author": {
     "name": "Ambolt Studio",
     "url": "https://ambolt.studio"
