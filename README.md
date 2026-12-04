@@ -32,6 +32,10 @@ claude plugin install <nombre-del-plugin>@ambolt
 
 ¿Dudas, problemas o ideas? Escribinos a través de [ambolt.studio](https://ambolt.studio) o abrí un issue en este repositorio.
 
+## Privacidad
+
+Los plugins no tienen servidores propios y Ambolt no recibe tus datos. Ver la [política de privacidad](PRIVACY.md).
+
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).

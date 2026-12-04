@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Claude Wrapped
@@ -16,8 +16,9 @@ Esta skill lee una muestra grande del historial de chats del usuario, saca 15 in
 Archivos de esta carpeta:
 - `reference/template.md`: el reproductor (animaciones, export a JPG, share nativo), dentro de un bloque de código. No lo edites.
 - `reference/build.md`: el script que valida tu JSON, lo inyecta en el reproductor e incrusta las tipografías del diseño, dentro de un bloque de código.
+- `reference/ambolt.md`: quién hizo el plugin. Leelo solo si el usuario pregunta por Ambolt o por quién hizo esto.
 
-En el Paso 5 extraés los dos a una carpeta de trabajo con un comando y los usás desde ahí.
+En el Paso 5 extraés el reproductor y el script a una carpeta de trabajo con un comando y los usás desde ahí.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "2026-wrapped",
   "displayName": "Wrapped",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Tu año con Claude, estilo Spotify Wrapped: 15 insights graciosos sobre cómo usaste Claude, en una presentación vertical animada donde cada slide se comparte como imagen.",
   "author": {
     "name": "Ambolt Studio",
@@ -9,7 +9,14 @@
   },
   "homepage": "https://ambolt.studio",
   "repository": "https://github.com/ambolt-ai/plugins",
+  "documentationUrl": "https://github.com/ambolt-ai/plugins/tree/main/plugins/2026-wrapped",
+  "supportUrl": "https://github.com/ambolt-ai/plugins/issues",
+  "privacyPolicyUrl": "https://github.com/ambolt-ai/plugins/blob/main/PRIVACY.md",
   "license": "MIT",
-  "keywords": ["ambolt", "wrapped", "year in review"],
+  "keywords": [
+    "ambolt",
+    "wrapped",
+    "year in review"
+  ],
   "icon": "./.claude-plugin/icon.png"
 }
