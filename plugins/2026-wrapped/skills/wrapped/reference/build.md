@@ -1,10 +1,15 @@
+# Script de armado del Wrapped
+
+Valida el JSON de insights, lo inyecta en el reproductor de `template.md` e incrusta las tipografías si se le pasa la carpeta donde se descargaron. Uso: `build.py <data.json> <salida.html> [carpeta_de_fuentes]`.
+
+````python
 """
 build.py: arma el HTML final del Wrapped.
 
 Uso:
     python3 build.py <data.json> <salida.html> [carpeta_de_fuentes]
 
-Lee assets/template.html (al lado de esta carpeta), valida el JSON de insights y lo
+Lee template.html (en la misma carpeta que este script), valida el JSON de insights y lo
 inyecta en el template. Si se pasa una carpeta de fuentes, busca adentro las dos
 tipografías del diseño y las incrusta; si no las encuentra, el HTML usa las fuentes
 del sistema. Imprime advertencias si algún texto es demasiado largo para el diseño,
@@ -54,7 +59,7 @@ def main():
         sys.exit("Uso: python3 build.py <data.json> <salida.html> [carpeta_de_fuentes]")
     data_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
     fonts_dir = Path(sys.argv[3]) if len(sys.argv) == 4 else None
-    template = Path(__file__).resolve().parent.parent / "assets" / "template.html"
+    template = Path(__file__).resolve().parent / "template.html"
 
     data = json.loads(data_path.read_text(encoding="utf-8"))
     slides = data.get("slides") or {}
@@ -139,3 +144,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+````

@@ -1,3 +1,8 @@
+# Reproductor del Wrapped
+
+HTML del reproductor: animaciones en canvas, navegación y export de cada slide a JPG. El script de `build.md` le inyecta los datos y las tipografías. No lo edites.
+
+````html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1573,3 +1578,5 @@ window.__wrapped = { show, finishNow, renderJPG, seek(s) { if (s == null) { paus
 </script>
 </body>
 </html>
+
+````

@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Claude Wrapped
@@ -14,8 +14,10 @@ Esta skill lee una muestra grande del historial de chats del usuario, saca 15 in
 **Regla de oro: no le hagas ninguna pregunta al usuario.** Si algo es ambiguo, decidí vos con criterio y seguí. La única razón para cortar es que falten las herramientas de historial (ver Paso 0).
 
 Archivos de esta carpeta:
-- `assets/template.html`: el reproductor (animaciones, export a JPG, share nativo). No lo edites.
-- `scripts/build.py`: valida tu JSON, lo inyecta en el template e incrusta las tipografías del diseño.
+- `reference/template.md`: el reproductor (animaciones, export a JPG, share nativo), dentro de un bloque de código. No lo edites.
+- `reference/build.md`: el script que valida tu JSON, lo inyecta en el reproductor e incrusta las tipografías del diseño, dentro de un bloque de código.
+
+En el Paso 5 extraés los dos a una carpeta de trabajo con un comando y los usás desde ahí.
 
 ---
 
@@ -248,14 +250,29 @@ La portada y el cierre se arman solos con estos datos. El cierre es una grilla d
 
 ## Paso 5 · Armar y entregar
 
-1. Bajá las dos tipografías del diseño, Bricolage Grotesque e Instrument Serif. Son fuentes libres (licencia OFL) publicadas en npm por Fontsource. `npm pack` solo descarga el paquete comprimido, sin instalarlo ni correr nada:
+1. Prepará la carpeta de trabajo. Extraé el reproductor y el script de armado de sus `.md` (reemplazá `<carpeta de esta skill>` por la ruta real):
    ```bash
-   mkdir -p /tmp/wrapped-fonts && cd /tmp/wrapped-fonts
-   npm pack @fontsource-variable/bricolage-grotesque@5.3.0 @fontsource/instrument-serif@5.3.0
+   mkdir -p /tmp/wrapped && cd /tmp/wrapped
+   python3 - "<carpeta de esta skill>" <<'PY'
+   import re, sys, pathlib
+   ref = pathlib.Path(sys.argv[1]) / "reference"
+   for src, dst, lang in (("template.md", "template.html", "html"), ("build.md", "build.py", "python")):
+       text = (ref / src).read_text(encoding="utf-8")
+       code = re.search(r"````" + lang + r"\n(.*)\n````", text, re.S).group(1)
+       pathlib.Path(dst).write_text(code, encoding="utf-8")
+   PY
+   ```
+   Después bajá las dos tipografías del diseño, Bricolage Grotesque e Instrument Serif. Son fuentes libres (licencia OFL) publicadas en npm por Fontsource. `npm pack` solo descarga el paquete comprimido, sin instalarlo ni correr nada:
+   ```bash
+   mkdir -p /tmp/wrapped/fonts && cd /tmp/wrapped/fonts
+   npm pack --silent @fontsource-variable/bricolage-grotesque@5.3.0 @fontsource/instrument-serif@5.3.0
    for f in *.tgz; do tar -xzf "$f"; done
    ```
    Si no hay red o `npm` falla, seguí igual: el Wrapped sale con las fuentes del sistema y todo lo demás funciona.
-2. Corré `python3 <carpeta de esta skill>/scripts/build.py data.json claude-wrapped-<year>.html /tmp/wrapped-fonts` (sin el último argumento si no pudiste bajar las fuentes).
+2. Armá el HTML (sin el último argumento si no pudiste bajar las fuentes):
+   ```bash
+   python3 /tmp/wrapped/build.py data.json claude-wrapped-<year>.html /tmp/wrapped/fonts
+   ```
    - Si imprime `ERROR`, corregí el JSON y volvé a correrlo.
    - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo. El aviso de fuente del sistema no requiere nada.
 3. Entregá el HTML, en este orden de preferencia:
