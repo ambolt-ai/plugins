@@ -1,31 +1,22 @@
 # Script de armado del Wrapped
 
-Valida el JSON de insights, lo inyecta en el reproductor de `template.md` e incrusta las tipografías, si se descargaron. Uso: `build.py <data.json> <salida.html> [--fonts <carpeta>]`.
+Valida el JSON de insights y lo inyecta en el reproductor de `template.md`. Uso: `build.py <data.json> <salida.html>`.
 
 ````python
 """
 build.py: arma el HTML final del Wrapped.
 
 Uso:
-    python3 build.py <data.json> <salida.html> [--fonts <carpeta>]
+    python3 build.py <data.json> <salida.html>
 
 Lee template.html (en la misma carpeta que este script), valida el JSON de insights y lo
-inyecta en el template. Si se pasa una carpeta de fuentes, busca adentro las dos tipografías y las
-incrusta; si no las encuentra, el HTML usa las fuentes del sistema. Imprime advertencias si algún texto es demasiado largo para el diseño,
+inyecta en el template. Imprime advertencias si algún texto es demasiado largo para el diseño,
 pero igual genera el archivo (el template achica la letra).
 """
 import argparse
-import base64
 import json
 import sys
 from pathlib import Path
-
-# Marcadores de tipografía del template y el nombre del archivo que va en cada uno
-# (son los nombres que traen los paquetes de npm de Fontsource)
-FONTS = {
-    "__FONT_B64__": "bricolage-grotesque-latin-opsz-normal.woff2",
-    "__FONT2_B64__": "instrument-serif-latin-400-italic.woff2",
-}
 
 # Campos esperados por slide y el largo máximo recomendado de cada uno (en caracteres)
 SPEC = {
@@ -57,10 +48,8 @@ NUMERIC = {
 def main():
     ap = argparse.ArgumentParser(description="Arma el HTML del Wrapped.")
     ap.add_argument("data"); ap.add_argument("out")
-    ap.add_argument("--fonts", help="carpeta donde se descargaron las tipografías")
     args = ap.parse_args()
     data_path, out_path = Path(args.data), Path(args.out)
-    fonts_dir = Path(args.fonts) if args.fonts else None
     template = Path(__file__).resolve().parent / "template.html"
 
     data = json.loads(data_path.read_text(encoding="utf-8"))
@@ -131,15 +120,6 @@ def main():
         sys.exit("ERROR: el template no tiene el marcador __WRAPPED_DATA__.")
     html = html.replace("__WRAPPED_DATA__", payload, 1)
 
-    # Tipografías: se incrustan en base64 para que el HTML sea un solo archivo autónomo.
-    # Si falta alguna, se saca su @font-face y el diseño cae en las fuentes del sistema.
-    for marker, name in FONTS.items():
-        found = sorted(fonts_dir.rglob(name)) if fonts_dir and fonts_dir.is_dir() else []
-        if found:
-            html = html.replace(marker, base64.b64encode(found[0].read_bytes()).decode())
-        else:
-            html = "\n".join(l for l in html.split("\n") if marker not in l)
-            print(f"AVISO: no encontré {name}; el Wrapped usa la fuente del sistema en su lugar.")
     out_path.write_text(html, encoding="utf-8")
     print(f"OK: {out_path} ({out_path.stat().st_size // 1024} KB)")
 

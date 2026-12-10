@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # Claude Wrapped
@@ -15,7 +15,7 @@ Esta skill lee una muestra grande del historial de chats del usuario, saca 15 in
 
 Archivos de esta carpeta:
 - `reference/template.md`: el reproductor (animaciones, export a JPG, share nativo), dentro de un bloque de código. No lo edites.
-- `reference/build.md`: el script que valida tu JSON, lo inyecta en el reproductor e incrusta las tipografías del diseño, dentro de un bloque de código.
+- `reference/build.md`: el script que valida tu JSON y lo inyecta en el reproductor, dentro de un bloque de código.
 - `reference/ambolt.md`: quién hizo el plugin. Leelo solo si el usuario pregunta por Ambolt o por quién hizo esto.
 
 En el Paso 5 extraés el reproductor y el script a una carpeta de trabajo con un comando y los usás desde ahí.
@@ -263,19 +263,12 @@ La portada y el cierre se arman solos con estos datos. El cierre es una grilla d
        pathlib.Path(dst).write_text(code, encoding="utf-8")
    PY
    ```
-   Después bajá las dos tipografías del diseño, Bricolage Grotesque e Instrument Serif. Son fuentes libres (licencia OFL) publicadas en npm por Fontsource. `npm pack` solo descarga el paquete comprimido, sin instalarlo ni correr nada:
+2. Armá el HTML:
    ```bash
-   mkdir -p /tmp/wrapped/fonts && cd /tmp/wrapped/fonts
-   npm pack --silent @fontsource-variable/bricolage-grotesque@5.3.0 @fontsource/instrument-serif@5.3.0
-   for f in *.tgz; do tar -xzf "$f"; done
-   ```
-   Si no hay red o `npm` falla, seguí igual: el Wrapped sale con las fuentes del sistema y todo lo demás funciona.
-2. Armá el HTML (sin `--fonts` si no pudiste bajar las fuentes):
-   ```bash
-   python3 /tmp/wrapped/build.py data.json claude-wrapped-<year>.html --fonts /tmp/wrapped/fonts
+   python3 /tmp/wrapped/build.py data.json claude-wrapped-<year>.html
    ```
    - Si imprime `ERROR`, corregí el JSON y volvé a correrlo.
-   - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo. El aviso de fuente del sistema no requiere nada.
+   - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo.
 3. Entregá el HTML, en este orden de preferencia:
    - si tenés una herramienta para publicar artifacts desde un archivo, publicalo con el título `Claude Wrapped <year>`. Si además existe una herramienta para declarar capacidades del artifact, declarale `{ "downloads": true }` después de publicar: es lo que permite guardar o compartir los JPG desde adentro del artifact (en la app de iOS abre la hoja de compartir nativa);
    - si no, creá un artifact HTML con el contenido completo del archivo;

@@ -10,13 +10,11 @@ HTML del reproductor: animaciones en canvas, navegación y export de cada slide 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Wrapped</title>
 <style>
-/* Tipografías embebidas en base64: la pantalla y el JPG usan exactamente la misma letra.
-   WR = Bricolage Grotesque variable (principal). WS = Instrument Serif itálica (acento). */
-@font-face { font-family: 'WR'; src: url(data:font/woff2;base64,__FONT_B64__) format('woff2'); font-weight: 200 800; font-style: normal; font-display: block; }
-@font-face { font-family: 'WS'; src: url(data:font/woff2;base64,__FONT2_B64__) format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
+/* Tipografías del sistema (el plugin no trae ni descarga archivos de fuentes):
+   principal = Avenir Next, acento = Didot itálica. En Android y Windows caen en Roboto o Segoe UI. */
 :root { --paper: #FAFAF7; --ink: #0E0E14; --char: #5A5A6E; --volt: #4F3DFF; --ease: cubic-bezier(.32,.72,0,1); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font-family: 'WR', system-ui, sans-serif; color: var(--ink);
+html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; font-family: 'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink);
   user-select: none; -webkit-user-select: none; touch-action: manipulation; overscroll-behavior: none; }
 #cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 /* Interfaz que NO se exporta: progreso, compartir, navegación, modal */
@@ -25,7 +23,7 @@ html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden
 #bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(14,14,20,.13); overflow: hidden; }
 #bars span b { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--ink); }
 #share svg { width: 15.5px; height: 15.5px; }
-.btn { pointer-events: auto; border: 0; cursor: pointer; font: 600 13px/1 'WR', system-ui, sans-serif; color: #fff; background: var(--ink); border-radius: 999px;
+.btn { pointer-events: auto; border: 0; cursor: pointer; font: 600 13px/1 'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #fff; background: var(--ink); border-radius: 999px;
   padding: 9px 14px; display: inline-flex; align-items: center; gap: 7px; transition: transform .25s var(--ease), opacity .35s ease, background .2s; }
 .btn:active { transform: scale(.94); }
 .btn svg { width: 14px; height: 14px; }
@@ -33,7 +31,7 @@ html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden
 #share.on { opacity: 1; transform: none; pointer-events: auto; }
 #share.pulse { animation: pulse 1.5s var(--ease) 2; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(79,61,255,.5); } 60% { box-shadow: 0 0 0 12px rgba(79,61,255,0); } }
-#hint { position: absolute; font: 500 12px/1 'WR', system-ui, sans-serif; color: var(--char); opacity: 0; transition: opacity .5s; transform: translateY(-50%); white-space: nowrap; }
+#hint { position: absolute; font: 500 12px/1 'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--char); opacity: 0; transition: opacity .5s; transform: translateY(-50%); white-space: nowrap; }
 #hint.on { opacity: .9; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: .4; } }
 #replay { position: absolute; display: none; background: var(--volt); transform: translateY(-50%); white-space: nowrap; }
@@ -47,7 +45,7 @@ html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden
 #modal { position: fixed; inset: 0; background: rgba(14,14,20,.84); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; z-index: 9; }
 #modal.on { display: flex; }
 #modal img { max-height: 70vh; max-width: 86vw; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.4); -webkit-touch-callout: default; user-select: auto; -webkit-user-select: auto; }
-#modal p { color: #fff; font: 400 14px/1.4 'WR', system-ui, sans-serif; margin: 0; text-align: center; max-width: 340px; opacity: .85; }
+#modal p { color: #fff; font: 400 14px/1.4 'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; margin: 0; text-align: center; max-width: 340px; opacity: .85; }
 #modal .row { display: flex; gap: 10px; }
 #modal .btn.light { background: #fff; color: var(--ink); }
 #modal a.btn { text-decoration: none; background: var(--volt); }
@@ -210,7 +208,9 @@ function on(h) { const x = rgb(h); return (x[0] * .299 + x[1] * .587 + x[2] * .1
 
 /* ───────────── Texto: medir, cortar líneas y dibujar ───────────── */
 const mc = document.createElement('canvas').getContext('2d');
-const F = (size, wt, fam) => fam === 'S' ? `italic 400 ${size}px WS, Georgia, serif` : `${Math.round(wt)} ${size}px WR, system-ui, sans-serif`;
+// Familias del sistema: principal (FR) y acento en itálica (FS)
+const FR = "'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", FS = "Didot, 'Bodoni 72', ui-serif, Georgia, serif";
+const F = (size, wt, fam) => fam === 'S' ? `italic 400 ${size}px ${FS}` : `${Math.round(wt)} ${size}px ${FR}`;
 // Arma un bloque de texto: líneas, y posición (px, py) de cada palabra relativa al origen del bloque
 function mk(text, size, o) {
   o = o || {};
@@ -1574,7 +1574,7 @@ shareBtn.addEventListener('click', async e => {
 
 /* ───────────── Arranque: esperar las fuentes para medir y dibujar bien desde el primer cuadro ───────────── */
 const ready = [];
-if (document.fonts && document.fonts.load) ready.push(document.fonts.load('800 40px WR'), document.fonts.load('400 40px WR'), document.fonts.load('italic 400 40px WS'));
+if (document.fonts && document.fonts.load) ready.push(document.fonts.load('800 40px ' + FR), document.fonts.load('italic 400 40px ' + FS));
 Promise.race([Promise.all(ready).catch(() => {}), new Promise(r => setTimeout(r, 4000))]).then(() => { layout(); lastN = now(); show(0); requestAnimationFrame(frame); });
 
 // Gancho para pruebas automáticas. seek(seg) congela la slide actual en ese instante (null la suelta).

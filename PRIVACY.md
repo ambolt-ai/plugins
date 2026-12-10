@@ -8,7 +8,7 @@ En este repositorio, Ambolt Studio publica de forma gratuita plugins y skills pa
 
 **Qué recibe Ambolt.** Nada. Los plugins son instrucciones y plantillas, sin servidores ni conectores propios. Ambolt Studio no recibe, no guarda y no ve tus conversaciones ni lo que Claude genere con ellas.
 
-**Dónde se procesan.** Tus datos no salen de tu cuenta de Claude. Los procesa Claude, bajo la [política de privacidad de Anthropic](https://www.anthropic.com/legal/privacy). Si un plugin descarga algo de internet, como las tipografías de Wrapped, esa descarga no incluye ningún dato tuyo.
+**Dónde se procesan.** Tus datos no salen de tu cuenta de Claude. Los procesa Claude, bajo la [política de privacidad de Anthropic](https://www.anthropic.com/legal/privacy). Si un plugin descarga algo de internet, esa descarga no incluye ningún dato tuyo.
 
 **Qué se guarda.** Los plugins no guardan nada por su cuenta. Lo que Claude genere, como una presentación, queda en tu cuenta y solo lo ve otra persona si decidís compartirlo.
 
@@ -28,7 +28,7 @@ In this repository, Ambolt Studio publishes free plugins and skills for Claude. 
 
 **What Ambolt receives.** Nothing. The plugins are instructions and templates, with no servers or connectors of their own. Ambolt Studio does not receive, store or see your conversations or anything Claude creates from them.
 
-**Where it is processed.** Your data stays in your Claude account. Claude processes it under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy). If a plugin downloads something from the internet, such as the Wrapped fonts, that download includes none of your data.
+**Where it is processed.** Your data stays in your Claude account. Claude processes it under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy). If a plugin downloads something from the internet, that download includes none of your data.
 
 **What is kept.** The plugins don't store anything on their own. What Claude creates, such as a presentation, stays in your account and is only visible to someone else if you choose to share it.
 
