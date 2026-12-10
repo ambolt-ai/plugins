@@ -32,6 +32,10 @@ Los 15 insights, en orden:
 
 Cierra con una slide que resume tu año y tu starter pack.
 
+## Marca de Ambolt en las imágenes
+
+Cada slide de la presentación, y cada imagen que compartas desde ella, lleva un pie chico abajo a la derecha con el ícono de GitHub, el texto "ambolt-ai/plugins" y la marca "ambolt" de Ambolt Studio, que es quien hizo el plugin. Es lo único propio que el plugin agrega a lo que publicás: no hay links de afiliados ni otra publicidad.
+
 ## Cómo usarlo
 
 Una vez instalado, pedile a Claude algo como:
