@@ -74,11 +74,11 @@ html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden
 (() => {
 'use strict';
 
-// Ícono de GitHub teñido de gris (#5A5A6E)
-const GH_ICON = 'data:image/png;base64,__GH_ICON_B64__';
+// Ícono de GitHub (octicon mark-github de @primer/octicons, licencia MIT, GitHub Inc.), en un cuadro de 16x16
+const GH_PATH = 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z';
 
-// Estrella para los copos de la portada (PNG con transparencia)
-const SPARK = 'data:image/png;base64,__SPARK_B64__';
+// Estrella de los copos de la portada, vectorizada del PNG original, en un cuadro de 100x100
+const SPARK_PATH = 'M45.87 99.04C45.21 98.53 44.37 97.42 43.99 96.58C43.30 95.05 43.30 95.03 45.32 85.32C46.43 79.97 47.66 73.56 48.06 71.09C48.45 68.62 48.90 66.03 49.05 65.33C49.20 64.63 49.16 64.07 48.97 64.08C48.79 64.09 45.47 68.44 41.60 73.74C34.79 83.09 27.32 91.90 25.79 92.38C25.37 92.51 24.35 92.26 23.47 91.81C22.01 91.07 21.91 90.92 22.13 89.74C22.25 89.05 22.80 87.78 23.34 86.94C24.32 85.41 32.85 74.41 39.38 66.26C44.01 60.47 44.12 60.33 43.27 60.65C42.91 60.79 36.89 64.62 29.90 69.15C17.95 76.91 17.05 77.42 14.76 77.75C12.54 78.06 12.24 78.01 11.43 77.26C10.20 76.10 10.20 73.50 11.43 72.39C13.63 70.39 19.56 66.67 28.81 61.45C34.34 58.34 38.98 55.59 39.14 55.34C39.29 55.09 39.26 54.73 39.07 54.54C38.88 54.35 34.01 54.05 28.25 53.86C16.37 53.48 4.09 52.83 2.93 52.51C2.05 52.27 0.00 49.60 0.00 48.69C-0.00 48.37 0.48 47.76 1.07 47.35C2.13 46.62 2.33 46.62 12.30 47.30C17.89 47.69 25.71 48.28 29.69 48.62C38.38 49.36 39.57 49.38 39.36 48.75C39.28 48.49 34.21 44.93 28.10 40.84C15.04 32.09 9.95 28.46 8.95 27.19C8.55 26.68 8.11 25.32 7.98 24.17C7.75 22.19 7.81 21.99 9.06 20.55C10.38 19.03 10.39 19.03 12.59 19.31C14.67 19.57 15.19 19.88 21.23 24.54C32.24 33.03 38.44 37.50 38.77 37.17C39.08 36.86 33.51 26.66 27.45 16.48C24.15 10.94 23.05 8.34 23.05 6.16C23.05 4.80 25.39 1.55 26.81 0.94C27.99 0.44 31.32 0.87 32.57 1.69C33.08 2.03 34.59 4.91 36.49 9.22C38.19 13.07 41.64 20.25 44.16 25.20C46.69 30.14 49.04 35.20 49.39 36.44C49.74 37.68 50.17 38.61 50.35 38.50C50.53 38.39 50.79 36.58 50.94 34.48C51.08 32.38 51.37 29.35 51.57 27.73C51.78 26.12 52.29 21.03 52.71 16.41C53.61 6.46 54.10 4.74 56.54 3.06C58.12 1.97 58.23 1.95 59.37 2.54C60.02 2.87 61.00 3.82 61.54 4.65L62.54 6.15L61.93 10.01C61.60 12.13 60.43 18.66 59.32 24.52C58.22 30.38 57.44 35.30 57.61 35.46C57.96 35.79 59.08 34.50 66.32 25.39C69.31 21.63 73.26 17.02 75.09 15.14L78.44 11.72L80.81 11.72L83.17 11.72L84.73 14.02L86.29 16.31L85.61 18.74C85.15 20.36 84.34 21.89 83.16 23.37C76.06 32.25 68.36 43.14 68.36 44.31C68.36 44.73 69.74 44.53 75.98 43.18C79.41 42.45 85.14 41.33 88.71 40.71L95.20 39.58L96.96 40.47C99.11 41.56 99.36 42.33 98.29 44.55C97.50 46.18 97.34 46.29 94.73 46.96C93.22 47.34 89.09 48.26 85.55 49.00C78.86 50.39 67.57 52.97 66.21 53.42C64.79 53.88 68.55 54.25 78.71 54.65C92.19 55.18 94.03 55.39 95.79 56.55C97.74 57.84 99.22 59.86 99.22 61.23C99.22 62.23 98.93 62.49 96.57 63.63L93.92 64.91L79.87 61.56C72.14 59.71 65.69 58.20 65.53 58.20C64.65 58.21 65.83 59.47 71.58 64.71C84.64 76.60 88.58 80.44 88.78 81.52C89.03 82.81 88.08 84.38 87.05 84.38C86.15 84.38 77.50 77.82 70.57 71.88C67.80 69.52 65.39 67.68 65.20 67.79C65.01 67.91 67.50 71.95 70.72 76.78C76.20 84.99 76.59 85.70 76.81 87.83C77.10 90.57 76.67 91.51 74.93 92.04C73.82 92.37 71.28 92.19 70.95 91.74C67.16 86.65 60.51 76.60 57.37 71.23C56.07 69.01 54.86 67.19 54.68 67.19C54.23 67.19 54.10 68.35 52.72 83.59C52.08 90.79 51.38 97.07 51.18 97.54C50.83 98.37 49.50 99.25 47.85 99.75C47.35 99.90 46.65 99.65 45.87 99.04Z';
 
 /* ═════════════════════════ NÚCLEO ═════════════════════════
    Todo se dibuja en un canvas 2D con un único reloj: cada slide es una función pura
@@ -400,7 +400,7 @@ function drawBG(g, dw, dh, s, ox, oy, live, now) {
 }
 
 /* ───────────── Footer: ícono de GitHub + repo en gris, separador fino y "ambolt" en negro bold ───────────── */
-const ghImg = new Image(); ghImg.src = GH_ICON;
+const ghPath = new Path2D(GH_PATH);
 function drawFooter(g) {
   const by = 1850, rx = W - M;
   line(g, 'ambolt', rx, by, 40, 800, C.ink, 'r');
@@ -409,12 +409,19 @@ function drawFooter(g) {
   g.fillStyle = 'rgba(14,14,20,.22)'; g.fillRect(sx - 1, by - 30, 2, 34);
   line(g, 'ambolt-ai/plugins', sx - 22, by - 1, 27, 500, C.grey, 'r');
   const tw = measure('ambolt-ai/plugins', 27, 500);
-  if (ghImg.complete && ghImg.naturalWidth) g.drawImage(ghImg, sx - 22 - tw - 12 - 30, by - 1 - 9.5 - 15, 30, 30);
+  // El octicon mide 16x16: se escala a 30px y se pinta del mismo gris que el texto
+  g.save(); g.translate(sx - 22 - tw - 12 - 30, by - 1 - 9.5 - 15); g.scale(30 / 16, 30 / 16);
+  g.fillStyle = C.grey; g.fill(ghPath); g.restore();
 }
 
 /* ───────────── Copos de la portada: la estrella en tres enfoques (nítida, suave, muy desenfocada) ─────────────
    El desenfoque se precalcula una sola vez (el filtro blur de canvas no existe en Safari), así que dibujarlos es barato. */
-const sparkImg = new Image(); sparkImg.src = SPARK;
+// La estrella se pinta una vez en un canvas de 256px (mismo encuadre que el PNG original) y se usa como imagen
+const sparkImg = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'); x.scale(2.56, 2.56); x.fillStyle = '#000'; x.fill(new Path2D(SPARK_PATH));
+  return c;
+})();
 let sparkSprites = null;
 function blurCanvas(src, radius) {
   const n = src.width, c = document.createElement('canvas'); c.width = c.height = n;
@@ -440,7 +447,7 @@ function tint(src, color) {
 // Los copos van en escala de grises: cada tono tiene sus tres enfoques (nítido, suave, muy desenfocado)
 const SPARK_GREYS = ['#5E5E6A', '#7C7C88', '#9A9AA6', '#B6B6C0', '#CFCFD6'];
 function getSparks() {
-  if (sparkSprites || !sparkImg.complete || !sparkImg.naturalWidth) return sparkSprites;
+  if (sparkSprites) return sparkSprites;
   const n = 96, base = document.createElement('canvas'); base.width = base.height = n;
   base.getContext('2d').drawImage(sparkImg, n * .16, n * .16, n * .68, n * .68);      // con margen para que el desenfoque no se corte
   const sharp = sparkImg, soft = blurCanvas(base, 2), blurry = blurCanvas(base, 4);
@@ -1565,10 +1572,9 @@ shareBtn.addEventListener('click', async e => {
   finally { lbl.textContent = T.share; sharing = false; }
 });
 
-/* ───────────── Arranque: esperar las fuentes y el ícono para medir y dibujar bien desde el primer cuadro ───────────── */
+/* ───────────── Arranque: esperar las fuentes para medir y dibujar bien desde el primer cuadro ───────────── */
 const ready = [];
 if (document.fonts && document.fonts.load) ready.push(document.fonts.load('800 40px WR'), document.fonts.load('400 40px WR'), document.fonts.load('italic 400 40px WS'));
-if (ghImg.decode) ready.push(ghImg.decode().catch(() => {}), sparkImg.decode().catch(() => {}));
 Promise.race([Promise.all(ready).catch(() => {}), new Promise(r => setTimeout(r, 4000))]).then(() => { layout(); lastN = now(); show(0); requestAnimationFrame(frame); });
 
 // Gancho para pruebas automáticas. seek(seg) congela la slide actual en ese instante (null la suelta).

@@ -1,17 +1,16 @@
 # Script de armado del Wrapped
 
-Valida el JSON de insights, lo inyecta en el reproductor de `template.md` e incrusta las dos imágenes del diseño (de la carpeta `assets` de la skill) y las tipografías, si se descargaron. Uso: `build.py <data.json> <salida.html> --images <carpeta> [--fonts <carpeta>]`.
+Valida el JSON de insights, lo inyecta en el reproductor de `template.md` e incrusta las tipografías, si se descargaron. Uso: `build.py <data.json> <salida.html> [--fonts <carpeta>]`.
 
 ````python
 """
 build.py: arma el HTML final del Wrapped.
 
 Uso:
-    python3 build.py <data.json> <salida.html> --images <carpeta> [--fonts <carpeta>]
+    python3 build.py <data.json> <salida.html> [--fonts <carpeta>]
 
 Lee template.html (en la misma carpeta que este script), valida el JSON de insights y lo
-inyecta en el template junto con las dos imágenes del diseño (ícono de GitHub y estrella
-de los copos). Si se pasa una carpeta de fuentes, busca adentro las dos tipografías y las
+inyecta en el template. Si se pasa una carpeta de fuentes, busca adentro las dos tipografías y las
 incrusta; si no las encuentra, el HTML usa las fuentes del sistema. Imprime advertencias si algún texto es demasiado largo para el diseño,
 pero igual genera el archivo (el template achica la letra).
 """
@@ -23,12 +22,6 @@ from pathlib import Path
 
 # Marcadores de tipografía del template y el nombre del archivo que va en cada uno
 # (son los nombres que traen los paquetes de npm de Fontsource)
-# Marcadores de imagen del template y el PNG que va en cada uno
-IMAGES = {
-    "__GH_ICON_B64__": "github.png",
-    "__SPARK_B64__": "spark.png",
-}
-
 FONTS = {
     "__FONT_B64__": "bricolage-grotesque-latin-opsz-normal.woff2",
     "__FONT2_B64__": "instrument-serif-latin-400-italic.woff2",
@@ -64,11 +57,9 @@ NUMERIC = {
 def main():
     ap = argparse.ArgumentParser(description="Arma el HTML del Wrapped.")
     ap.add_argument("data"); ap.add_argument("out")
-    ap.add_argument("--images", required=True, help="carpeta con github.png y spark.png")
     ap.add_argument("--fonts", help="carpeta donde se descargaron las tipografías")
     args = ap.parse_args()
     data_path, out_path = Path(args.data), Path(args.out)
-    images_dir = Path(args.images)
     fonts_dir = Path(args.fonts) if args.fonts else None
     template = Path(__file__).resolve().parent / "template.html"
 
@@ -139,13 +130,6 @@ def main():
     if "__WRAPPED_DATA__" not in html:
         sys.exit("ERROR: el template no tiene el marcador __WRAPPED_DATA__.")
     html = html.replace("__WRAPPED_DATA__", payload, 1)
-
-    # Imágenes del diseño: se incrustan en base64 para que el HTML sea un solo archivo
-    for marker, name in IMAGES.items():
-        img = images_dir / name
-        if not img.is_file():
-            sys.exit(f"ERROR: no encontré {img}. Pasá en --images la carpeta assets de la skill.")
-        html = html.replace(marker, base64.b64encode(img.read_bytes()).decode())
 
     # Tipografías: se incrustan en base64 para que el HTML sea un solo archivo autónomo.
     # Si falta alguna, se saca su @font-face y el diseño cae en las fuentes del sistema.

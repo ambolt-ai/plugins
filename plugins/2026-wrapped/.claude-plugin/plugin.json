@@ -1,7 +1,7 @@
 {
   "name": "2026-wrapped",
   "displayName": "AI Wrapped 2026",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Cada diciembre, Spotify te muestra lo que escuchaste en el año. Nos preguntamos cómo sería ese resumen con Claude: tu pregunta más absurda, tu frase del año, tu red flag. Pedile tu Wrapped y descubrilo. Cada slide lleva un pie chico con la marca de Ambolt Studio, que hizo el plugin.",
   "author": {
     "name": "Ambolt Studio",

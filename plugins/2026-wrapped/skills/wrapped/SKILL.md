@@ -4,7 +4,7 @@ description: Genera el "Claude Wrapped" del usuario, una presentación vertical 
 license: MIT
 metadata:
   author: Ambolt Studio
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # Claude Wrapped
@@ -16,7 +16,6 @@ Esta skill lee una muestra grande del historial de chats del usuario, saca 15 in
 Archivos de esta carpeta:
 - `reference/template.md`: el reproductor (animaciones, export a JPG, share nativo), dentro de un bloque de código. No lo edites.
 - `reference/build.md`: el script que valida tu JSON, lo inyecta en el reproductor e incrusta las tipografías del diseño, dentro de un bloque de código.
-- `assets/`: las dos imágenes del diseño (el ícono de GitHub del pie y la estrella de los copos de la portada), que el script incrusta en el HTML.
 - `reference/ambolt.md`: quién hizo el plugin. Leelo solo si el usuario pregunta por Ambolt o por quién hizo esto.
 
 En el Paso 5 extraés el reproductor y el script a una carpeta de trabajo con un comando y los usás desde ahí.
@@ -273,7 +272,7 @@ La portada y el cierre se arman solos con estos datos. El cierre es una grilla d
    Si no hay red o `npm` falla, seguí igual: el Wrapped sale con las fuentes del sistema y todo lo demás funciona.
 2. Armá el HTML (sin `--fonts` si no pudiste bajar las fuentes):
    ```bash
-   python3 /tmp/wrapped/build.py data.json claude-wrapped-<year>.html --images "<carpeta de esta skill>/assets" --fonts /tmp/wrapped/fonts
+   python3 /tmp/wrapped/build.py data.json claude-wrapped-<year>.html --fonts /tmp/wrapped/fonts
    ```
    - Si imprime `ERROR`, corregí el JSON y volvé a correrlo.
    - Si imprime `AVISO` por textos largos, acortalos y volvé a correrlo. El aviso de fuente del sistema no requiere nada.
